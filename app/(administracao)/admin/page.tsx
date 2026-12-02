@@ -188,18 +188,22 @@ function ModalComponent(
         <div className={"bg-space-indigo-900 m-auto text-white rounded-[20px] py-5 px-10 " + containerDimension}>
           <Form action={formAction} className="flex flex-col h-full justify-between relative text-icy-aqua-50">
             <IoIosCloseCircle className="absolute cursor-pointer size-[30px] -top-px right-[-15px]" onClick={fecharModalCadastro}/>
-            <h2 className="font-semibold font-display text-2xl text-center">Registrar nova cidade</h2>
-            <div className="flex gap-3">
-              <div className="flex-1 flex flex-col">
-                <label htmlFor="cidadeNome">Nome:</label>
-                <input type="text" name="cidadeNome" id="cidadeNome" className={inputStyle} defaultValue={cidade?.nome ?? ""} />
-              </div>
+            <h2 className="font-semibold font-display text-2xl text-center">
+              {cidade ? `${cidade.nome} - ${cidade.uf}`  :  'Registrar nova cidade'}
+            </h2>
+            {!cidade && 
+              <div className="flex gap-3">
+                <div className="flex-1 flex flex-col">
+                  <label htmlFor="cidadeNome">Nome:</label>
+                  <input type="text" name="cidadeNome" id="cidadeNome" className={inputStyle} defaultValue={cidade?.nome ?? ""} />
+                </div>
 
-              <div className="flex flex-col w-[100px]">
-                <label htmlFor="cidadeUF">UF:</label>
-                <input type="text" name="cidadeUF" id="cidadeUF" className={inputStyle} defaultValue={cidade?.uf ?? ""}/>
+                <div className="flex flex-col w-[100px]">
+                  <label htmlFor="cidadeUF">UF:</label>
+                  <input type="text" name="cidadeUF" id="cidadeUF" className={inputStyle} defaultValue={cidade?.uf ?? ""}/>
+                </div>
               </div>
-            </div>
+            }
             <input type="hidden" name="cidadeId" value={cidade?.id ?? ""}/>
             <input type="hidden" name="enquadramento" value={bounds ? JSON.stringify(bounds) : ""}/>
 

@@ -34,8 +34,7 @@ export default async function Header({
         }
         {city && 
         <div className="flex justify-center items-center col-start-2">
-
-            <Link href={`${basePath}${city.id}`}
+            <Link href={`${basePath}${(isAuthenticated && user.role === "ADMIN_MUN") ? '' : city.id}`}
               className="text-center text-dusty-grape-100 text-2xl flex-1 font-bold font-title">
                 {`${city?.nome} - ${city?.uf}`}
             </Link>

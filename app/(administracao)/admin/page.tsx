@@ -13,6 +13,8 @@ import { CidadeDetails } from "@/types/cidade";
 import dynamic from "next/dynamic";
 import { useMapEvents } from "react-leaflet";
 import SearchToolBar from "@/app/components/searchToolBar";
+import UserNav from "@/app/components/userNav";
+import { useSession } from "next-auth/react";
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
@@ -42,6 +44,8 @@ export default function Cities() {
   });
   const [state, addCityAction, isPending] = useActionState(createCity, initialState);
   const [state2, updateCityAction, isPending2] = useActionState(updateCity, initialState);
+  const { data: session, status } = useSession();
+  const user = session?.user ?? null;
 
   async function createCity(prevState:any, formData: FormData) {
     const res = await criaCidade(formData);
@@ -96,10 +100,17 @@ export default function Cities() {
   }, [form.nome, form.pagina])
 
   return (
+    <>
+    <header className="w-full h-[80px] bg-space-indigo-700 flex items-center px-6">
+        <div className="w-full h-[80px] bg-space-indigo-700 flex items-center relative">
+          <div className="absolute right-0">
+            <UserNav user={user}/>
+          </div>
+        </div>
+      </header>
     <div className="mx-auto py-5 w-6xl">
       {ModalComponent(cadastrarModal, addCityAction,fecharModalCadastro)}
       {ModalComponent(editarModal, updateCityAction, () => setEditarModal(false), cidadeEmEdicao)}
-
       <SearchToolBar 
         placeholder="Busque uma cidade..."
         onInputChange={(newValue: string) => {
@@ -140,6 +151,7 @@ export default function Cities() {
       }
 
     </div>
+    </>
   );
 }
 

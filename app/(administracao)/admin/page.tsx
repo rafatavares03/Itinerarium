@@ -195,12 +195,12 @@ function ModalComponent(
               <div className="flex gap-3">
                 <div className="flex-1 flex flex-col">
                   <label htmlFor="cidadeNome">Nome:</label>
-                  <input type="text" name="cidadeNome" id="cidadeNome" className={inputStyle} defaultValue={cidade?.nome ?? ""} />
+                  <input type="text" name="cidadeNome" id="cidadeNome" className={inputStyle} defaultValue={""} />
                 </div>
 
                 <div className="flex flex-col w-[100px]">
                   <label htmlFor="cidadeUF">UF:</label>
-                  <input type="text" name="cidadeUF" id="cidadeUF" className={inputStyle} defaultValue={cidade?.uf ?? ""}/>
+                  <input type="text" name="cidadeUF" id="cidadeUF" className={inputStyle} defaultValue={""}/>
                 </div>
               </div>
             }

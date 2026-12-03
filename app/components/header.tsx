@@ -24,7 +24,7 @@ export default async function Header({
   return (
     <header className="w-full h-[80px] bg-space-indigo-700 flex items-center px-6">
       <div className="w-full h-[80px] bg-space-indigo-700 grid grid-cols-3 grid-rows-1">
-        {isAuthenticated && (user.role === "ADMIN") &&
+        {!isAuthenticated && (user.role === "ADMIN") &&
           <div className="flex justify-start items-center">
             <Link href={`${basePath}`} className="flex justify-start items-center gap-2">
               <FaArrowAltCircleLeft className="size-[30px] text-icy-aqua-400" /> 

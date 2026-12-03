@@ -11,6 +11,7 @@ type RouteQuery = {
   vigencia: Date | null;
   updated_at: Date;
   geometria: string;
+  tarifa: string;
   ponto_id: number;
   ordem: number;
   final: boolean;
@@ -30,6 +31,7 @@ type RouteWithGeometry = BusRoute & {
   origem?: string,
   codigo?: string,
   destino?:string,
+  tarifa?: string,
 
   geometria: {
     type: string;
@@ -52,6 +54,7 @@ function reduceQueryIntoRouteWithGeometry(routeQuery: RouteQuery[]): RouteWithGe
         ida: row.ida,
         vigencia: row.vigencia,
         updated_at: row.updated_at,
+        tarifa: row.tarifa.toString(),
         geometria: JSON.parse(row.geometria),
         pontos: [],
 
@@ -265,6 +268,7 @@ export async function getLineAndRoutes(city: number, lineCode: string) {
         l.origem,
         l.destino,
         l.cidade,
+        l.tarifa
         ROW_NUMBER() OVER (
           PARTITION BY t.ida
           ORDER BY
@@ -318,7 +322,8 @@ export async function getLineAndRoutes(city: number, lineCode: string) {
     codigo: routesWithGeometry[0].codigo!,
     destino: routesWithGeometry[0].destino!,
     origem: routesWithGeometry[0].origem!,
-    id: routesWithGeometry[0].linha!    
+    id: routesWithGeometry[0].linha!,
+    tarifa: routesWithGeometry[0].tarifa!
   }
   const busRoutes = transformIntoBusRoutes(routesWithGeometry);
   return {

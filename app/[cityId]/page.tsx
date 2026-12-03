@@ -18,7 +18,7 @@ export default function City({
 
   return (
     <>
-      <div className="flex gap-5 w-7xl mx-auto py-5">
+      <div className="grid grid-cols-5 auto-rows-auto w-7xl mx-auto py-5 gap-6">
         {busLines.map(busLine => (
           <Link href={`/${cityId}/${busLine.codigo}`} key={busLine.id}>
             <BusLineCard busLine={busLine}/>

@@ -32,7 +32,7 @@ export default function BusLineList({
   }
   
   return (
-    <div className="flex flex-wrap gap-5 m-5">
+    <div className="grid grid-cols-5 auto-rows-auto w-7xl mx-auto py-5 gap-6">
       {busLines.map((busLine) => 
         <BusLineCard key={busLine.id} busLine={busLine} onClick={() => onClick(busLine)}/>
       )}

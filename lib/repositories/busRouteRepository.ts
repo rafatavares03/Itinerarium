@@ -54,15 +54,15 @@ function reduceQueryIntoRouteWithGeometry(routeQuery: RouteQuery[]): RouteWithGe
         ida: row.ida,
         vigencia: row.vigencia,
         updated_at: row.updated_at,
-        tarifa: row.tarifa.toString(),
         geometria: JSON.parse(row.geometria),
         pontos: [],
-
+        
         ...(row.codigo !== undefined && {
           codigo: row.codigo,
           origem: row.origem,
           destino: row.destino,
-          cidade: row.cidade
+          cidade: row.cidade,
+          tarifa: row.tarifa
         })
       };
 
@@ -248,7 +248,7 @@ export async function getBusRoutesByLine(line: number) {
 
     ORDER BY t.ida DESC, pt.ordem;
   `;
-
+  
   const routesWithGeometry = reduceQueryIntoRouteWithGeometry(query);
   return transformIntoBusRoutes(routesWithGeometry);
 }
@@ -268,7 +268,7 @@ export async function getLineAndRoutes(city: number, lineCode: string) {
         l.origem,
         l.destino,
         l.cidade,
-        l.tarifa
+        l.tarifa,
         ROW_NUMBER() OVER (
           PARTITION BY t.ida
           ORDER BY

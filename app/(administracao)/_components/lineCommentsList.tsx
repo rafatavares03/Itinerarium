@@ -54,8 +54,7 @@ export default function LineCommentsList({ lineId }: LineCommentsListProps) {
   const filterContainerLabel = "flex gap-1 justify-center items-center"
 
   return (
-    <div className="w-full flex border-2 border-icy-aqua-700 relative mt-5">
-      <h2 className="bg-icy-aqua-700 font-title text-semibold text-white tracking-widest rounded-t-md font-bold absolute top-[-25px] left-0 italic px-2">Comentários</h2>
+    <div className="w-full flex border-2 border-icy-aqua-700 relative h-120">
       <div className="flex flex-col gap-1 text-white flex-1">
         <div className="flex flex-wrap gap-4 items-center bg-icy-aqua-300 p-3 w-full">
           <div className={filterContainerLabel}>
@@ -86,25 +85,29 @@ export default function LineCommentsList({ lineId }: LineCommentsListProps) {
           )} */}
         </div>
 
-        <div className="flex-1 flex flex-col gap-2 px-3">
+        <div className="flex-1 px-3">
           {comments.length === 0 && !isPending ? (
             <p className="text-gray-400 text-sm">Nenhum comentário encontrado para esta linha.</p>
-          ) : (
-            comments.map((comment, index) => (
-              <div 
-                key={comment.id ?? index}
-                className="p-3 bg-space-indigo-700 border border-icy-aqua-400/40 rounded-lg flex flex-col gap-1 w-lg m-auto"
-              >
-                <div className="flex justify-between items-center text-xs text-gray-400">
-                  <span className="font-semibold text-icy-aqua-400">
-                    {comment.email || "Anônimo"}
-                  </span>
-                  <span>{new Date(comment.created_at).toLocaleString()}</span>
+          ) : 
+          <div className="grid grid-cols-2 gap-4">
+            {
+              comments.map((comment, index) => (
+                <div 
+                  key={comment.id ?? index}
+                  className="p-3 bg-space-indigo-700 border border-icy-aqua-400/40 rounded-lg flex flex-col gap-1"
+                >
+                  <div className="flex justify-between items-center text-xs text-gray-400">
+                    <span className="font-semibold text-icy-aqua-400">
+                      {comment.email || "Anônimo"}
+                    </span>
+                    <span>{new Date(comment.created_at).toLocaleString()}</span>
+                  </div>
+                  <p className="text-sm text-gray-200 break-words">{comment.texto}</p>
                 </div>
-                <p className="text-sm text-gray-200 break-words">{comment.texto}</p>
-              </div>
-            ))
-          )}
+              ))
+            }
+          </div>
+          }
         </div>
 
         {isPending && (

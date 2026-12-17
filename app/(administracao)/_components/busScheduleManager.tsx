@@ -181,7 +181,6 @@ async function saveSchedule() {
 
   return (
     <div className="flex flex-col border-2 border-icy-aqua-700 bg-icy-aqua-50 relative my-5">
-      <h2 className="bg-icy-aqua-700 font-title text-semibold text-white tracking-widest rounded-t-md font-bold absolute top-[-25px] left-0 italic px-2">Horários</h2>
       {schedule.length === 0 ?
         <div>
           <p>Nenhum período de funcionamento adicionado ainda.</p>

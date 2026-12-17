@@ -241,8 +241,7 @@ export default function BusRouteManager({
   if(busLine < 0) return null;
 
   return(
-    <div className="w-full flex h-130 border-2 border-icy-aqua-700 relative mt-5">
-      <h2 className="bg-icy-aqua-700 font-title text-semibold text-white tracking-widest rounded-t-md font-bold absolute top-[-25px] left-0 italic px-2">Trajetos</h2>
+    <div className="w-full flex h-120 border-2 border-icy-aqua-700 relative">
       <RouteManagementMap
         bounds={bounds}
         points={busStops}

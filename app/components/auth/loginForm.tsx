@@ -26,7 +26,7 @@ export default function LoginForm({
         <input type="password" name="password" id="password" className={inputStyle}/>
         <button className={buttonStyle}>Entrar</button>
         {state && !state.success && (
-          <p>{state.message}</p>
+          <p className="text-red-400 text-center">{state.message}</p>
         )}
       </Form>
       {onChangeMode &&
